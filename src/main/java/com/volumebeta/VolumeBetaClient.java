@@ -4,12 +4,13 @@ import com.mojang.blaze3d.platform.InputConstants;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
+import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.Music;
+import net.minecraft.util.RandomSource;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -31,16 +32,14 @@ public class VolumeBetaClient implements ClientModInitializer {
                 Identifier.fromNamespaceAndPath(VolumeBetaTracks.MOD_ID, "controls")
         );
 
-        nextTrackKey = KeyBindingHelper.registerKeyBinding(new KeyMapping(
+        nextTrackKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
                 "key.volumebeta.next",
-                InputConstants.Type.KEYSYM,
                 InputConstants.KEY_F7,
                 category
         ));
 
-        pauseTrackKey = KeyBindingHelper.registerKeyBinding(new KeyMapping(
+        pauseTrackKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
                 "key.volumebeta.pause",
-                InputConstants.Type.KEYSYM,
                 InputConstants.KEY_F8,
                 category
         ));
@@ -80,7 +79,7 @@ public class VolumeBetaClient implements ClientModInitializer {
 
     public static void playRandomTrack(Minecraft client) {
         VolumeBetaTracks.Track next = VolumeBetaTracks.pickRandom(
-                client.level != null ? client.level.getRandom() : net.minecraft.util.RandomSource.create(),
+                client.level != null ? client.level.getRandom() : RandomSource.create(),
                 currentTrack
         );
         playTrack(client, next);
@@ -117,8 +116,8 @@ public class VolumeBetaClient implements ClientModInitializer {
     }
 
     public static void notifyPlayer(Minecraft client, String message) {
-        if (client.player != null) {
-            client.player.displayClientMessage(Component.literal(message), true);
+        if (client.player != null && client.gui != null) {
+            client.gui.setOverlayMessage(Component.literal(message), false);
         }
     }
 }

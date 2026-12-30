@@ -2,7 +2,6 @@ package com.volumebeta;
 
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
-import net.fabricmc.fabric.api.client.command.v2.ClientCommandManager;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
@@ -13,11 +12,15 @@ public final class VolumeBetaCommands {
 
     private VolumeBetaCommands() {}
 
+    private static LiteralArgumentBuilder<FabricClientCommandSource> literal(String name) {
+        return LiteralArgumentBuilder.literal(name);
+    }
+
     public static void register(CommandDispatcher<FabricClientCommandSource> dispatcher) {
-        LiteralArgumentBuilder<FabricClientCommandSource> playNode = ClientCommandManager.literal("play");
+        LiteralArgumentBuilder<FabricClientCommandSource> playNode = literal("play");
 
         for (VolumeBetaTracks.Track track : VolumeBetaTracks.ALL_TRACKS) {
-            playNode.then(ClientCommandManager.literal(track.id())
+            playNode.then(literal(track.id())
                     .executes(ctx -> {
                         Minecraft client = Minecraft.getInstance();
                         VolumeBetaClient.playTrack(client, track);
@@ -25,7 +28,7 @@ public final class VolumeBetaCommands {
                     }));
         }
 
-        dispatcher.register(ClientCommandManager.literal("volumebeta")
+        dispatcher.register(literal("volumebeta")
                 .executes(ctx -> {
                     String status = VolumeBetaClient.enabled ? "ativado" : "desativado";
                     String atual = VolumeBetaClient.currentTrack != null ? VolumeBetaClient.currentTrack.displayName() : "nenhuma";
@@ -35,27 +38,27 @@ public final class VolumeBetaCommands {
                     return 1;
                 })
                 .then(playNode)
-                .then(ClientCommandManager.literal("next")
+                .then(literal("next")
                         .executes(ctx -> {
                             VolumeBetaClient.playNextTrack(Minecraft.getInstance());
                             return 1;
                         }))
-                .then(ClientCommandManager.literal("random")
+                .then(literal("random")
                         .executes(ctx -> {
                             VolumeBetaClient.playRandomTrack(Minecraft.getInstance());
                             return 1;
                         }))
-                .then(ClientCommandManager.literal("stop")
+                .then(literal("stop")
                         .executes(ctx -> {
                             VolumeBetaClient.stopMusic(Minecraft.getInstance());
                             return 1;
                         }))
-                .then(ClientCommandManager.literal("toggle")
+                .then(literal("toggle")
                         .executes(ctx -> {
                             VolumeBetaClient.toggleEnabled(Minecraft.getInstance());
                             return 1;
                         }))
-                .then(ClientCommandManager.literal("list")
+                .then(literal("list")
                         .executes(ctx -> {
                             String names = VolumeBetaTracks.ALL_TRACKS.stream()
                                     .map(VolumeBetaTracks.Track::id)
