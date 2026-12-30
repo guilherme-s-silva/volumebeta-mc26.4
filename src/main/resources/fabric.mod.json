@@ -3,13 +3,13 @@
   "id": "volumebeta",
   "version": "${version}",
   "name": "Volume Beta in Survival",
-  "description": "Toca e controla as musicas do Volume Beta (C418) no Survival.",
-  "authors": ["Voce"],
+  "description": "Toca as músicas do Volume Beta (C418) naturalmente no modo Survival, com controles por tecla e comando.",
+  "authors": ["Você"],
   "license": "MIT",
   "environment": "client",
   "entrypoints": {
     "client": [
-      "com.exemplo.volumebeta.VolumeBetaClient"
+      "com.volumebeta.VolumeBetaClient"
     ]
   },
   "mixins": [
@@ -17,7 +17,7 @@
   ],
   "depends": {
     "fabricloader": ">=0.20.1",
-    "minecraft": "~26.4.1",
+    "minecraft": "~26.4",
     "java": ">=25",
     "fabric-api": "*"
   }
