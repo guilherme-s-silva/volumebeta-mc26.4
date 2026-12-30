@@ -1,50 +1,50 @@
 {
   "biome_fest": {
-    "sounds": [{ "name": "minecraft:music/game/creative/creative1", "stream": true }]
+    "sounds": [{ "name": "minecraft:music/game/creative/biome_fest", "stream": true }]
   },
   "blind_spots": {
-    "sounds": [{ "name": "minecraft:music/game/creative/creative2", "stream": true }]
+    "sounds": [{ "name": "minecraft:music/game/creative/blind_spots", "stream": true }]
   },
   "haunt_muskie": {
-    "sounds": [{ "name": "minecraft:music/game/creative/creative3", "stream": true }]
+    "sounds": [{ "name": "minecraft:music/game/creative/haunt_muskie", "stream": true }]
   },
   "aria_math": {
-    "sounds": [{ "name": "minecraft:music/game/creative/creative4", "stream": true }]
+    "sounds": [{ "name": "minecraft:music/game/creative/aria_math", "stream": true }]
   },
   "dreiton": {
-    "sounds": [{ "name": "minecraft:music/game/creative/creative5", "stream": true }]
+    "sounds": [{ "name": "minecraft:music/game/creative/dreiton", "stream": true }]
   },
   "taswell": {
-    "sounds": [{ "name": "minecraft:music/game/creative/creative6", "stream": true }]
+    "sounds": [{ "name": "minecraft:music/game/creative/taswell", "stream": true }]
   },
   "mutation": {
-    "sounds": [{ "name": "minecraft:music/menu/menu1", "stream": true }]
+    "sounds": [{ "name": "minecraft:music/menu/mutation", "stream": true }]
   },
   "moog_city_2": {
-    "sounds": [{ "name": "minecraft:music/menu/menu2", "stream": true }]
+    "sounds": [{ "name": "minecraft:music/menu/moog_city_2", "stream": true }]
   },
   "beginning_2": {
-    "sounds": [{ "name": "minecraft:music/menu/menu3", "stream": true }]
+    "sounds": [{ "name": "minecraft:music/menu/beginning_2", "stream": true }]
   },
   "floating_trees": {
-    "sounds": [{ "name": "minecraft:music/menu/menu4", "stream": true }]
+    "sounds": [{ "name": "minecraft:music/menu/floating_trees", "stream": true }]
   },
   "concrete_halls": {
-    "sounds": [{ "name": "minecraft:music/game/nether/nether1", "stream": true }]
+    "sounds": [{ "name": "minecraft:music/game/nether/concrete_halls", "stream": true }]
   },
   "dead_voxel": {
-    "sounds": [{ "name": "minecraft:music/game/nether/nether2", "stream": true }]
+    "sounds": [{ "name": "minecraft:music/game/nether/dead_voxel", "stream": true }]
   },
   "warmth": {
-    "sounds": [{ "name": "minecraft:music/game/nether/nether3", "stream": true }]
+    "sounds": [{ "name": "minecraft:music/game/nether/warmth", "stream": true }]
   },
   "ballad_of_the_cats": {
-    "sounds": [{ "name": "minecraft:music/game/nether/nether4", "stream": true }]
+    "sounds": [{ "name": "minecraft:music/game/nether/ballad_of_the_cats", "stream": true }]
   },
   "the_end": {
-    "sounds": [{ "name": "minecraft:music/game/end/end", "stream": true }]
+    "sounds": [{ "name": "minecraft:music/game/end/the_end", "stream": true }]
   },
   "alpha": {
-    "sounds": [{ "name": "minecraft:music/game/end/credits", "stream": true }]
+    "sounds": [{ "name": "minecraft:music/game/end/alpha", "stream": true }]
   }
 }
