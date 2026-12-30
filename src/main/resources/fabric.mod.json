@@ -1,38 +1,24 @@
 {
-	"schemaVersion": 1,
-	"id": "volumebetamod",
-	"version": "${version}",
-	"name": "VolumeBetaMod",
-	"description": "This is an example description! Tell everyone what your mod is about!",
-	"authors": [
-		"Me!"
-	],
-	"contact": {
-		"homepage": "https://fabricmc.net/",
-		"sources": "https://github.com/FabricMC/fabric-example-mod"
-	},
-	"license": "CC0-1.0",
-	"icon": "assets/volumebetamod/icon.png",
-	"environment": "*",
-	"entrypoints": {
-		"main": [
-			"com.exemplo.volumebeta.VolumeBetaMod"
-		],
-		"client": [
-			"com.exemplo.volumebeta.client.VolumeBetaModClient"
-		]
-	},
-	"mixins": [
-		"volumebetamod.mixins.json",
-		{
-			"config": "volumebetamod.client.mixins.json",
-			"environment": "client"
-		}
-	],
-	"depends": {
-		"fabricloader": ">=0.20.1",
-		"minecraft": "~26.4.1",
-		"java": ">=25",
-		"fabric-api": "*"
-	}
+  "schemaVersion": 1,
+  "id": "volumebeta",
+  "version": "${version}",
+  "name": "Volume Beta in Survival",
+  "description": "Toca e controla as musicas do Volume Beta (C418) no Survival.",
+  "authors": ["Voce"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.exemplo.volumebeta.VolumeBetaClient"
+    ]
+  },
+  "mixins": [
+    "volumebeta.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.4.1",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
 }

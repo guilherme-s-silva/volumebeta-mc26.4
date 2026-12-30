@@ -1,0 +1,34 @@
+{
+  "music.beta_survival": {
+    "sounds": [
+      { "name": "minecraft:music/game/creative/creative1", "stream": true },
+      { "name": "minecraft:music/game/creative/creative2", "stream": true },
+      { "name": "minecraft:music/game/creative/creative3", "stream": true },
+      { "name": "minecraft:music/game/creative/creative4", "stream": true },
+      { "name": "minecraft:music/game/creative/creative5", "stream": true },
+      { "name": "minecraft:music/game/creative/creative6", "stream": true },
+      { "name": "minecraft:music/menu/menu1", "stream": true },
+      { "name": "minecraft:music/menu/menu2", "stream": true },
+      { "name": "minecraft:music/menu/menu3", "stream": true },
+      { "name": "minecraft:music/menu/menu4", "stream": true },
+      { "name": "minecraft:music/game/nether/nether1", "stream": true },
+      { "name": "minecraft:music/game/nether/nether2", "stream": true },
+      { "name": "minecraft:music/game/nether/nether3", "stream": true },
+      { "name": "minecraft:music/game/nether/nether4", "stream": true }
+    ]
+  },
+  "music.biome_fest": { "sounds": [{ "name": "minecraft:music/game/creative/creative1", "stream": true }] },
+  "music.blind_spots": { "sounds": [{ "name": "minecraft:music/game/creative/creative2", "stream": true }] },
+  "music.haunt_muskie": { "sounds": [{ "name": "minecraft:music/game/creative/creative3", "stream": true }] },
+  "music.aria_math": { "sounds": [{ "name": "minecraft:music/game/creative/creative4", "stream": true }] },
+  "music.dreiton": { "sounds": [{ "name": "minecraft:music/game/creative/creative5", "stream": true }] },
+  "music.taswell": { "sounds": [{ "name": "minecraft:music/game/creative/creative6", "stream": true }] },
+  "music.mutation": { "sounds": [{ "name": "minecraft:music/menu/menu1", "stream": true }] },
+  "music.moog_city_2": { "sounds": [{ "name": "minecraft:music/menu/menu2", "stream": true }] },
+  "music.beginning_2": { "sounds": [{ "name": "minecraft:music/menu/menu3", "stream": true }] },
+  "music.floating_trees": { "sounds": [{ "name": "minecraft:music/menu/menu4", "stream": true }] },
+  "music.concrete_halls": { "sounds": [{ "name": "minecraft:music/game/nether/nether1", "stream": true }] },
+  "music.dead_voxel": { "sounds": [{ "name": "minecraft:music/game/nether/nether2", "stream": true }] },
+  "music.warmth": { "sounds": [{ "name": "minecraft:music/game/nether/nether3", "stream": true }] },
+  "music.ballad_of_the_cats": { "sounds": [{ "name": "minecraft:music/game/nether/nether4", "stream": true }] }
+}
