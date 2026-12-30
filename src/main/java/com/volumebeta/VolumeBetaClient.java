@@ -116,8 +116,6 @@ public class VolumeBetaClient implements ClientModInitializer {
     }
 
     public static void notifyPlayer(Minecraft client, String message) {
-        if (client.player != null && client.gui != null) {
-            client.gui.setOverlayMessage(Component.literal(message), false);
-        }
+        LOGGER.info("[VolumeBeta] {}", message);
     }
 }

@@ -45,3 +45,18 @@ jobs:
             !build/libs/*-sources.jar
             !build/libs/*-dev.jar
           if-no-files-found: error
+          
+      - name: Check overlay/message API signatures (26.4.1)
+        run: |
+          while IFS= read -r j; do
+            if jar tf "$j" 2>/dev/null | grep -q '^net/minecraft/client/gui/Gui\.class$'; then
+              echo "JAR encontrado: $j"
+              echo "=== Gui ==="
+              javap -cp "$j" net.minecraft.client.gui.Gui | grep -iE 'overlay|playing|message|title|chat|hud' || true
+              echo "=== LocalPlayer ==="
+              javap -cp "$j" net.minecraft.client.player.LocalPlayer | grep -iE 'overlay|message|system|chat' || true
+              echo "=== Player ==="
+              javap -cp "$j" net.minecraft.world.entity.player.Player | grep -iE 'overlay|message|system|chat' || true
+              break
+            fi
+          done < <(find .gradle "$HOME/.gradle/caches" -name "*minecraft*.jar" ! -name "*sources*" ! -name "*javadoc*" 2>/dev/null)
